@@ -1,0 +1,14 @@
+{
+  "name": "monofit-sunbird",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Monospace-friendly layout adjustments for Sunbird Discord Phoenix",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/monofit.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "GPL-3.0-or-later"
+}

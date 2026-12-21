@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to MonoFit are documented here.
+
+## [0.1.1] - 2026-12-21
+
+### Fixed
+
+- Widen server-list buttons, including Read All, from 48 px to 64 px so their labels fit monospace fonts while remaining inside the 72 px server rail.
+- Add a regression test covering normal and text-only server-list button selectors.
+
+## [0.1.0] - 2026-12-21
+
+### Added
+
+- Initial JavaScript plugin for Windows x86-64 Sunbird Phoenix.
+- Channel sidebar, member-list, and profile-card width adjustments.
+- Compact, Balanced, Wide, and Custom layouts.
+- Live layout when no `.theme.css` theme is active.
+- Active-theme protection and generated CSS export for Quick CSS.
