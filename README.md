@@ -33,7 +33,7 @@ MonoFit uses stable selectors identified through Sunbird Phoenix's Elements reco
 2. Paste:
 
    ```text
-   https://github.com/Shanlayz/monofit-sunbird/releases/download/v0.1.1/monofit.js
+   https://raw.githubusercontent.com/Shanlayz/monofit-sunbird/refs/tags/v0.1.1/monofit.js
    ```
 
 3. Enable **MonoFit** and open its settings.
