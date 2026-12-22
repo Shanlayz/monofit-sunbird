@@ -15,6 +15,7 @@ function harness({ activeTheme = null, supported = true } = {}) {
    let clearCount = 0;
    let openedThemes = 0;
 
+   let currentSupported = supported;
    const phoenix = {
       settings: {
          define(specs) {
@@ -26,7 +27,7 @@ function harness({ activeTheme = null, supported = true } = {}) {
          },
       },
       themes: {
-         supported: () => supported,
+         supported: () => currentSupported,
          list: () => activeTheme ? [{ ...activeTheme, active: true }] : [],
          quickCss: () => "#existing-quick-css { gap: 4px; }",
          setCss(value) {
@@ -40,6 +41,7 @@ function harness({ activeTheme = null, supported = true } = {}) {
          copy(value) { copied.push(value); },
          toast(value) { toasts.push(value); },
       },
+      sleep() { return Promise.resolve(); },
       log: {
          debug(...args) { logs.push(["debug", ...args]); },
          info(...args) { logs.push(["info", ...args]); },
@@ -49,7 +51,7 @@ function harness({ activeTheme = null, supported = true } = {}) {
    };
 
    const context = vm.createContext({ phoenix });
-   vm.runInContext(`${source}\nglobalThis.__test = { generateCss, applyLayout, PRESETS, BASE_WIDTHS };`, context);
+   vm.runInContext(`${source}\nglobalThis.__test = { generateCss, applyLayout, PRESETS, BASE_WIDTHS, layoutReady };`, context);
    return {
       api: context.__test,
       settings: values,
@@ -60,6 +62,7 @@ function harness({ activeTheme = null, supported = true } = {}) {
       logs,
       get clearCount() { return clearCount; },
       get openedThemes() { return openedThemes; },
+      setSupported(value) { currentSupported = value; },
    };
 }
 
@@ -165,8 +168,27 @@ test("server tooltips leave room for six-digit member counts", () => {
    assert.match(app.css.at(-1), /#layers-tips #mana-tooltip-of\\:\*\s*\{\s*min-width: 300px;/);
 });
 
-test("unsupported builds fail quietly without replacing a theme", () => {
+test("startup retries until theme support is ready", async () => {
    const app = harness({ supported: false });
+   assert.equal(app.css.length, 0);
+   await Promise.resolve();
+   app.setSupported(true);
+   await app.api.layoutReady;
+   assert.equal(app.css.length, 1);
+   assert.match(app.css[0], /#sidebar-nav/);
+});
+
+test("Apply layout now reapplies settings and reports the result", () => {
+   const app = harness();
+   app.schema.applyNow.onPress();
+   assert.ok(app.css.length >= 1);
+   assert.equal(app.toasts.at(-1), "MonoFit layout applied");
+   assert.ok(app.logs.some(entry => entry[0] === "info" && entry[1] === "MonoFit layout applied"));
+});
+
+test("unsupported builds fail quietly without replacing a theme", async () => {
+   const app = harness({ supported: false });
+   await app.api.layoutReady;
    assert.equal(app.css.length, 0);
    assert.equal(app.clearCount, 0);
    assert.match(app.logs.find(entry => entry[0] === "warn")[1], /not supported/);

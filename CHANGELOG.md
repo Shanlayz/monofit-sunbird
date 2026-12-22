@@ -2,6 +2,14 @@
 
 All notable changes to MonoFit are documented here.
 
+## [0.1.4] - 2026-12-22
+
+### Fixed
+
+- Retry layout application while Sunbird's theme hooks initialize, preventing startup timing from leaving live mode unapplied.
+- Add **Apply layout now** to force the current settings and report the result in the console.
+- Add startup-retry and manual-application regression tests.
+
 ## [0.1.3] - 2026-12-22
 
 ### Changed

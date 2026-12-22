@@ -6,7 +6,7 @@ MonoFit is a JavaScript plugin for [Sunbird Phoenix](https://github.com/sunbird-
 
 It changes layout only. It does not select a font, alter colors, or require native-code, gateway, network, or Discord API permissions.
 
-[Download v0.1.3](https://github.com/Shanlayz/monofit-sunbird/releases/tag/v0.1.3) · [Report an issue](https://github.com/Shanlayz/monofit-sunbird/issues) · [Changelog](CHANGELOG.md)
+[Download v0.1.4](https://github.com/Shanlayz/monofit-sunbird/releases/tag/v0.1.4) · [Report an issue](https://github.com/Shanlayz/monofit-sunbird/issues) · [Changelog](CHANGELOG.md)
 
 ## Features
 
@@ -16,6 +16,7 @@ It changes layout only. It does not select a font, alter colors, or require nati
 - **Server-list buttons:** widens buttons such as Read All from 48 px to 64 px, still within the 72 px server rail, so labels fit monospace fonts.
 - **Server tooltips:** gives the member-count row enough room for six-digit online and total member counts instead of overflowing the tooltip border.
 - **Presets and custom sliders:** choose Compact, Balanced, Wide, or tune each panel independently.
+- **Reliable application:** retries while Sunbird's theme hooks initialize, and includes **Apply layout now** to force the current settings and report the result in the console.
 - **Theme-safe operation:** pauses live mode instead of replacing an active `.theme.css` theme, with a Copy layout CSS option for Quick CSS.
 
 MonoFit uses stable selectors identified through Sunbird Phoenix's Elements recording. Account-specific avatar, message, and generated row IDs are deliberately not used.
@@ -34,7 +35,7 @@ MonoFit uses stable selectors identified through Sunbird Phoenix's Elements reco
 2. Paste:
 
    ```text
-   https://raw.githubusercontent.com/Shanlayz/monofit-sunbird/refs/tags/v0.1.3/monofit.js
+   https://raw.githubusercontent.com/Shanlayz/monofit-sunbird/refs/tags/v0.1.4/monofit.js
    ```
 
 3. Enable **MonoFit** and open its settings.

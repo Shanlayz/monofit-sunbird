@@ -1,5 +1,5 @@
 // @description Adjusts sidebars, member lists and profile cards for monospace fonts
-// @version 0.1.3
+// @version 0.1.4
 // @author Shanlayz
 // @platform windows-x86_64
 
@@ -107,6 +107,15 @@ const settings = phoenix.settings.define({
       onChange() {
          customPreset();
          applyLayout();
+      },
+   },
+   applyNow: {
+      type: "button",
+      title: "Apply layout now",
+      description: "Reapply the current settings and report the result in the console",
+      onPress() {
+         applyLayout();
+         phoenix.ui.toast(liveApplied ? "MonoFit layout applied" : "MonoFit did not apply. Check the console.");
       },
    },
    copyCss: {
@@ -219,10 +228,21 @@ function applyLayout() {
       const quickCss = phoenix.themes.quickCss();
       const css = `${quickCss.trim()}\n${generateCss()}`;
       liveApplied = phoenix.themes.setCss(css);
-      if (!liveApplied) phoenix.log.warn("MonoFit: this build accepted no layout rules");
+      if (liveApplied) {
+         phoenix.log.info("MonoFit layout applied");
+      } else {
+         phoenix.log.warn("MonoFit: this build accepted no layout rules");
+      }
    } catch (error) {
       phoenix.log.error(`MonoFit could not apply layout: ${error instanceof Error ? error.message : String(error)}`);
    }
 }
 
-applyLayout();
+async function initialiseLayout() {
+   for (let attempt = 0; attempt < 20 && !phoenix.themes.supported(); attempt += 1) {
+      await phoenix.sleep(100);
+   }
+   applyLayout();
+}
+
+const layoutReady = initialiseLayout();
