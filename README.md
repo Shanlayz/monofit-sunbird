@@ -6,7 +6,7 @@ MonoFit is a JavaScript plugin for [Sunbird Phoenix](https://github.com/sunbird-
 
 It changes layout only. It does not select a font, alter colors, or require native-code, gateway, network, or Discord API permissions.
 
-[Download v0.1.2](https://github.com/Shanlayz/monofit-sunbird/releases/tag/v0.1.2) · [Report an issue](https://github.com/Shanlayz/monofit-sunbird/issues) · [Changelog](CHANGELOG.md)
+[Download v0.1.3](https://github.com/Shanlayz/monofit-sunbird/releases/tag/v0.1.3) · [Report an issue](https://github.com/Shanlayz/monofit-sunbird/issues) · [Changelog](CHANGELOG.md)
 
 ## Features
 
@@ -34,7 +34,7 @@ MonoFit uses stable selectors identified through Sunbird Phoenix's Elements reco
 2. Paste:
 
    ```text
-   https://raw.githubusercontent.com/Shanlayz/monofit-sunbird/refs/tags/v0.1.2/monofit.js
+   https://raw.githubusercontent.com/Shanlayz/monofit-sunbird/refs/tags/v0.1.3/monofit.js
    ```
 
 3. Enable **MonoFit** and open its settings.
@@ -50,7 +50,7 @@ You can also download `monofit.js` from the release and install it through **+ F
 | Balanced | 40 px | 32 px | 24 px |
 | Wide | 80 px | 64 px | 40 px |
 
-Moving any slider switches the preset to **Custom**. **Reset to Balanced** restores the default values and re-enables live layout.
+Moving any slider switches the preset to **Custom**. **Reset to Balanced** restores the default values and re-enables live layout. Channel sidebar extra width can be set from **0–320 px**.
 
 **Server tooltip minimum width** defaults to **240 px**, which leaves room for six-digit member counts. It can be adjusted from **160–400 px** for other fonts and zoom levels. The rule targets Phoenix's wildcard tooltip IDs under `#layers-tips` and does not change member-count data or text.
 

@@ -147,6 +147,14 @@ test("server-list buttons are wide enough for monospace labels and still fit the
    assert.ok(64 <= 72, "The button must fit the 72 px server rail");
 });
 
+test("sidebar custom width can exceed the old 160 px cap", () => {
+   const app = harness();
+   assert.equal(app.schema.sidebarExtra.max, 320);
+   app.settings.sidebarExtra = 320;
+   app.schema.sidebarExtra.onChange();
+   assert.match(app.css.at(-1), /#sidebar-nav\s*\{\s*min-width: 584px;/);
+});
+
 test("server tooltips leave room for six-digit member counts", () => {
    const app = harness();
    assert.match(app.api.generateCss(), /#layers-tips #mana-tooltip-of\\:\*\s*\{\s*min-width: 240px;/);

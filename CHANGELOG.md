@@ -2,6 +2,13 @@
 
 All notable changes to MonoFit are documented here.
 
+## [0.1.3] - 2026-12-22
+
+### Changed
+
+- Increase the channel sidebar custom width cap from 160 px to 320 px, allowing a 584 px minimum sidebar width for wider monospace layouts.
+- Add a regression test covering the new cap and generated width.
+
 ## [0.1.2] - 2026-12-22
 
 ### Fixed

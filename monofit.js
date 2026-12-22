@@ -1,5 +1,5 @@
 // @description Adjusts sidebars, member lists and profile cards for monospace fonts
-// @version 0.1.2
+// @version 0.1.3
 // @author Shanlayz
 // @platform windows-x86_64
 
@@ -62,7 +62,7 @@ const settings = phoenix.settings.define({
       title: "Channel sidebar extra width",
       description: "Added to Discord's normal 264 px minimum",
       min: 0,
-      max: 160,
+      max: 320,
       step: 4,
       default: 40,
       onChange() {
@@ -147,7 +147,7 @@ function boundedExtra(value, maximum) {
 }
 
 function generateCss() {
-   const sidebar = BASE_WIDTHS.sidebar + boundedExtra(settings.sidebarExtra, 160);
+   const sidebar = BASE_WIDTHS.sidebar + boundedExtra(settings.sidebarExtra, 320);
    const member = BASE_WIDTHS.member + boundedExtra(settings.memberExtra, 160);
    const profile = BASE_WIDTHS.profile + boundedExtra(settings.profileExtra, 120);
    return `/* MonoFit: layout only, no color or font overrides. */
