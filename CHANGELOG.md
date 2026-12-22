@@ -2,6 +2,13 @@
 
 All notable changes to MonoFit are documented here.
 
+## [0.1.5] - 2026-12-22
+
+### Changed
+
+- Increase the default server tooltip minimum width from 240 px to 400 px so member-count rows fit larger monospace fonts and zoom levels.
+- Raise the tooltip width cap from 400 px to 600 px and update its regression test.
+
 ## [0.1.4] - 2026-12-22
 
 ### Fixed

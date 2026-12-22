@@ -160,12 +160,12 @@ test("sidebar custom width can exceed the old 160 px cap", () => {
 
 test("server tooltips leave room for six-digit member counts", () => {
    const app = harness();
-   assert.match(app.api.generateCss(), /#layers-tips #mana-tooltip-of\\:\*\s*\{\s*min-width: 240px;/);
+   assert.match(app.api.generateCss(), /#layers-tips #mana-tooltip-of\\:\*\s*\{\s*min-width: 400px;/);
 
-   app.settings.serverTooltipMinWidth = 300;
+   app.settings.serverTooltipMinWidth = 600;
    app.schema.serverTooltipMinWidth.onChange();
    assert.equal(app.settings.preset, "custom");
-   assert.match(app.css.at(-1), /#layers-tips #mana-tooltip-of\\:\*\s*\{\s*min-width: 300px;/);
+   assert.match(app.css.at(-1), /#layers-tips #mana-tooltip-of\\:\*\s*\{\s*min-width: 600px;/);
 });
 
 test("startup retries until theme support is ready", async () => {
