@@ -1,5 +1,5 @@
 // @description Adjusts sidebars, member lists and profile cards for monospace fonts
-// @version 0.1.1
+// @version 0.1.2
 // @author Shanlayz
 // @platform windows-x86_64
 
@@ -96,6 +96,19 @@ const settings = phoenix.settings.define({
          applyLayout();
       },
    },
+   serverTooltipMinWidth: {
+      type: "slider",
+      title: "Server tooltip minimum width",
+      description: "Leaves room for six-digit member counts in server tooltips",
+      min: 160,
+      max: 400,
+      step: 10,
+      default: 240,
+      onChange() {
+         customPreset();
+         applyLayout();
+      },
+   },
    copyCss: {
       type: "button",
       title: "Copy layout CSS",
@@ -152,6 +165,11 @@ function generateCss() {
 
 #profile-popout {
    min-width: ${profile}px;
+}
+
+/* The member-count row is added after Discord measures the tooltip. */
+#layers-tips #mana-tooltip-of\\:* {
+   min-width: ${boundedExtra(settings.serverTooltipMinWidth, 400)}px;
 }
 
 /* Server-list labels need more than 48 px with monospace, and 64 px still fits the 72 px rail. */

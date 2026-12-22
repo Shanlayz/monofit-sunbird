@@ -147,6 +147,16 @@ test("server-list buttons are wide enough for monospace labels and still fit the
    assert.ok(64 <= 72, "The button must fit the 72 px server rail");
 });
 
+test("server tooltips leave room for six-digit member counts", () => {
+   const app = harness();
+   assert.match(app.api.generateCss(), /#layers-tips #mana-tooltip-of\\:\*\s*\{\s*min-width: 240px;/);
+
+   app.settings.serverTooltipMinWidth = 300;
+   app.schema.serverTooltipMinWidth.onChange();
+   assert.equal(app.settings.preset, "custom");
+   assert.match(app.css.at(-1), /#layers-tips #mana-tooltip-of\\:\*\s*\{\s*min-width: 300px;/);
+});
+
 test("unsupported builds fail quietly without replacing a theme", () => {
    const app = harness({ supported: false });
    assert.equal(app.css.length, 0);

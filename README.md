@@ -6,7 +6,7 @@ MonoFit is a JavaScript plugin for [Sunbird Phoenix](https://github.com/sunbird-
 
 It changes layout only. It does not select a font, alter colors, or require native-code, gateway, network, or Discord API permissions.
 
-[Download v0.1.1](https://github.com/Shanlayz/monofit-sunbird/releases/tag/v0.1.1) · [Report an issue](https://github.com/Shanlayz/monofit-sunbird/issues) · [Changelog](CHANGELOG.md)
+[Download v0.1.2](https://github.com/Shanlayz/monofit-sunbird/releases/tag/v0.1.2) · [Report an issue](https://github.com/Shanlayz/monofit-sunbird/issues) · [Changelog](CHANGELOG.md)
 
 ## Features
 
@@ -14,6 +14,7 @@ It changes layout only. It does not select a font, alter colors, or require nati
 - **Member list:** widens `#member-list-aside` and makes `#member-list` fill it.
 - **Profile cards:** increases the minimum width of `#profile-popout`.
 - **Server-list buttons:** widens buttons such as Read All from 48 px to 64 px, still within the 72 px server rail, so labels fit monospace fonts.
+- **Server tooltips:** gives the member-count row enough room for six-digit online and total member counts instead of overflowing the tooltip border.
 - **Presets and custom sliders:** choose Compact, Balanced, Wide, or tune each panel independently.
 - **Theme-safe operation:** pauses live mode instead of replacing an active `.theme.css` theme, with a Copy layout CSS option for Quick CSS.
 
@@ -33,7 +34,7 @@ MonoFit uses stable selectors identified through Sunbird Phoenix's Elements reco
 2. Paste:
 
    ```text
-   https://raw.githubusercontent.com/Shanlayz/monofit-sunbird/refs/tags/v0.1.1/monofit.js
+   https://raw.githubusercontent.com/Shanlayz/monofit-sunbird/refs/tags/v0.1.2/monofit.js
    ```
 
 3. Enable **MonoFit** and open its settings.
@@ -50,6 +51,8 @@ You can also download `monofit.js` from the release and install it through **+ F
 | Wide | 80 px | 64 px | 40 px |
 
 Moving any slider switches the preset to **Custom**. **Reset to Balanced** restores the default values and re-enables live layout.
+
+**Server tooltip minimum width** defaults to **240 px**, which leaves room for six-digit member counts. It can be adjusted from **160–400 px** for other fonts and zoom levels. The rule targets Phoenix's wildcard tooltip IDs under `#layers-tips` and does not change member-count data or text.
 
 ## Using MonoFit with a theme
 
@@ -88,7 +91,7 @@ Or run the tests directly:
 node --test test/monofit.test.js
 ```
 
-The test suite covers generated CSS, presets, custom widths, reset behavior, Quick CSS preservation, active-theme protection, unsupported builds, and the 64 px server-list button regression.
+The test suite covers generated CSS, presets, custom widths, reset behavior, Quick CSS preservation, active-theme protection, unsupported builds, the 64 px server-list button regression, and six-digit member-count tooltip sizing.
 
 ## Reporting layout issues
 

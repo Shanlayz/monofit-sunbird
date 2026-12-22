@@ -2,6 +2,13 @@
 
 All notable changes to MonoFit are documented here.
 
+## [0.1.2] - 2026-12-22
+
+### Fixed
+
+- Prevent six-digit online and total member counts from overflowing server tooltip borders by adding a configurable minimum width, defaulting to 240 px and adjustable from 160–400 px.
+- Add a regression test for the member-count tooltip selector and custom width setting.
+
 ## [0.1.1] - 2026-12-21
 
 ### Fixed
