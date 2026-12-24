@@ -1,12 +1,15 @@
 # MonoFit for Sunbird Phoenix
 
-**Make Discord’s layout fit your monospace font.**
+**Windows x86-64** · JavaScript · Sunbird for Discord Phoenix
 
-MonoFit is a JavaScript plugin for [Sunbird Phoenix](https://github.com/sunbird-tools/sunbird) that adjusts fixed-width panels for fonts such as Cascadia Mono, JetBrains Mono, and other monospace interfaces.
+MonoFit gives long names and controls more room when you use Cascadia Mono, JetBrains Mono or another wide font. Start with **Balanced**, then adjust individual panels in the plugin settings.
 
 It changes layout only. It does not select a font, alter colors, or require native-code, gateway, network, or Discord API permissions.
 
-[Download v0.1.5](https://github.com/Shanlayz/monofit-sunbird/releases/tag/v0.1.5) · [Report an issue](https://github.com/Shanlayz/monofit-sunbird/issues) · [Changelog](CHANGELOG.md)
+[Install](#install) · [Download v0.1.5](https://github.com/Shanlayz/monofit-sunbird/releases/tag/v0.1.5) · [Report an issue](https://github.com/Shanlayz/monofit-sunbird/issues) · [Changelog](CHANGELOG.md) · [More Sunbird projects](https://github.com/Shanlayz/sunbird#projects-by-shanlayz)
+
+> [!TIP]
+> Using the [QuickCSS editor](https://github.com/Shanlayz/sunbird/blob/main/docs/quickcss.md)? Turn off **Enable live layout** and use **Copy layout CSS** to keep the editor in control of your layout.
 
 ## Features
 
@@ -14,7 +17,7 @@ It changes layout only. It does not select a font, alter colors, or require nati
 - **Member list:** widens `#member-list-aside` and makes `#member-list` fill it.
 - **Profile cards:** increases the minimum width of `#profile-popout`.
 - **Server-list buttons:** widens buttons such as Read All from 48 px to 64 px, still within the 72 px server rail, so labels fit monospace fonts.
-- **Server tooltips:** gives the member-count row enough room for six-digit online and total member counts instead of overflowing the tooltip border.
+- **Server tooltips:** sets a minimum width. Some Phoenix builds still clip long counts. [Member Count (Stacked)](https://github.com/Shanlayz/sunbird/releases/tag/member-count-stacked-v1.3.0) puts each count on its own line.
 - **Presets and custom sliders:** choose Compact, Balanced, Wide, or tune each panel independently.
 - **Reliable application:** retries while Sunbird's theme hooks initialize, and includes **Apply layout now** to force the current settings and report the result in the console.
 - **Theme-safe operation:** pauses live mode instead of replacing an active `.theme.css` theme, with a Copy layout CSS option for Quick CSS.
@@ -61,14 +64,14 @@ Sunbird's live `setCss` API replaces the active `.theme.css` theme rather than a
 
 ### No active `.theme.css` theme
 
-**Enable live layout** applies the generated rules immediately. Existing Quick CSS is included and preserved. Turning the switch off removes MonoFit's live override.
+**Enable live layout** reads the saved QuickCSS when it applies the layout. If you edit QuickCSS later, press **Apply layout now** to read it again. Turning the switch off removes MonoFit’s live override.
 
 ### An active `.theme.css` theme
 
 Live mode pauses automatically so MonoFit cannot replace your theme. To use MonoFit with that theme:
 
 1. Press **Copy layout CSS** in MonoFit's settings.
-2. Open **Settings → Sunbird → Themes → Quick CSS**.
+2. Open **Settings → Sunbird → Themes → Edit QuickCSS** in the editor build.
 3. Paste the copied rules **at the end** of your existing Quick CSS.
 4. Save the Quick CSS.
 
