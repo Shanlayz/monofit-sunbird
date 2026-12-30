@@ -1,5 +1,5 @@
 // @description Adjusts sidebars, member lists and profile cards for monospace fonts
-// @version 0.1.5
+// @version 0.1.6
 // @author Shanlayz
 // @platform windows-x86_64
 
@@ -14,14 +14,6 @@ const PRESETS = {
    balanced: { sidebar: 40, member: 32, profile: 24 },
    wide: { sidebar: 80, member: 64, profile: 40 },
 };
-
-function applyPreset(value) {
-   const preset = PRESETS[value];
-   if (!preset) return;
-   settings.sidebarExtra = preset.sidebar;
-   settings.memberExtra = preset.member;
-   settings.profileExtra = preset.profile;
-}
 
 function customPreset() {
    settings.preset = "custom";
@@ -45,6 +37,7 @@ const settings = phoenix.settings.define({
    preset: {
       type: "select",
       title: "Layout preset",
+      description: "Editing a custom width activates all three saved custom widths.",
       options: [
          { value: "compact", label: "Compact" },
          { value: "balanced", label: "Balanced" },
@@ -52,18 +45,14 @@ const settings = phoenix.settings.define({
          { value: "custom", label: "Custom" },
       ],
       default: "balanced",
-      onChange(value) {
-         applyPreset(value);
+      onChange() {
          applyLayout();
       },
    },
    sidebarExtra: {
-      type: "slider",
-      title: "Channel sidebar extra width",
+      type: "number",
+      title: "Custom sidebar extra (0–320 px)",
       description: "Added to Discord's normal 264 px minimum",
-      min: 0,
-      max: 320,
-      step: 4,
       default: 40,
       onChange() {
          customPreset();
@@ -71,12 +60,9 @@ const settings = phoenix.settings.define({
       },
    },
    memberExtra: {
-      type: "slider",
-      title: "Member list extra width",
+      type: "number",
+      title: "Custom member list extra (0–160 px)",
       description: "Added to the normal 240 px member list",
-      min: 0,
-      max: 160,
-      step: 4,
       default: 32,
       onChange() {
          customPreset();
@@ -84,12 +70,9 @@ const settings = phoenix.settings.define({
       },
    },
    profileExtra: {
-      type: "slider",
-      title: "Profile card extra width",
+      type: "number",
+      title: "Custom profile extra (0–120 px)",
       description: "Added to the normal 300 px profile card",
-      min: 0,
-      max: 120,
-      step: 4,
       default: 24,
       onChange() {
          customPreset();
@@ -97,15 +80,11 @@ const settings = phoenix.settings.define({
       },
    },
    serverTooltipMinWidth: {
-      type: "slider",
-      title: "Server tooltip minimum width",
+      type: "number",
+      title: "Server tooltip minimum (160–600 px)",
       description: "Leaves room for six-digit member counts in server tooltips",
-      min: 160,
-      max: 600,
-      step: 10,
       default: 400,
       onChange() {
-         customPreset();
          applyLayout();
       },
    },
@@ -132,7 +111,6 @@ const settings = phoenix.settings.define({
       title: "Reset to Balanced",
       onPress() {
          settings.preset = "balanced";
-         applyPreset("balanced");
          settings.enabled = true;
          applyLayout();
       },
@@ -156,9 +134,11 @@ function boundedExtra(value, maximum) {
 }
 
 function generateCss() {
-   const sidebar = BASE_WIDTHS.sidebar + boundedExtra(settings.sidebarExtra, 320);
-   const member = BASE_WIDTHS.member + boundedExtra(settings.memberExtra, 160);
-   const profile = BASE_WIDTHS.profile + boundedExtra(settings.profileExtra, 120);
+   // Sunbird exposes numeric fields as read-only properties. Preserve custom values across presets.
+   const preset = PRESETS[settings.preset];
+   const sidebar = BASE_WIDTHS.sidebar + boundedExtra(preset?.sidebar ?? settings.sidebarExtra, 320);
+   const member = BASE_WIDTHS.member + boundedExtra(preset?.member ?? settings.memberExtra, 160);
+   const profile = BASE_WIDTHS.profile + boundedExtra(preset?.profile ?? settings.profileExtra, 120);
    return `/* MonoFit: layout only, no color or font overrides. */
 #sidebar-nav {
    min-width: ${sidebar}px;
@@ -178,7 +158,7 @@ function generateCss() {
 
 /* The member-count row is added after Discord measures the tooltip. */
 #layers-tips #mana-tooltip-of\\:* {
-   min-width: ${boundedExtra(settings.serverTooltipMinWidth, 600)}px;
+   min-width: ${Math.max(160, boundedExtra(settings.serverTooltipMinWidth, 600))}px;
 }
 
 /* Server-list labels need more than 48 px with monospace, and 64 px still fits the 72 px rail. */

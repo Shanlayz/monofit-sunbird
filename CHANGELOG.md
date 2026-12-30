@@ -2,6 +2,11 @@
 
 All notable changes to MonoFit are documented here.
 
+## [0.1.6] - 2026-12-30
+
+- Replace native sliders with numeric fields to avoid a suspected Windows settings crash.
+- Preserve custom widths across presets and apply the tooltip width independently.
+
 ## [0.1.5] - 2026-12-22
 
 ### Changed

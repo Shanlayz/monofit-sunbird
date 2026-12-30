@@ -97,13 +97,25 @@ test("an active theme blocks live mode but CSS export remains available", () => 
    assert.doesNotMatch(app.copied[0], /#existing-quick-css/);
 });
 
-test("presets update all widths and manual sliders select Custom", () => {
+test("numeric fields avoid native sliders and clamp unsafe widths", () => {
+   const app = harness();
+   for (const key of ["sidebarExtra", "memberExtra", "profileExtra", "serverTooltipMinWidth"]) {
+      const field = app.schema[key];
+      assert.equal(field.type, "number");
+      assert.ok(!("min" in field || "max" in field || "step" in field));
+   }
+   app.settings.sidebarExtra = 9999;
+   app.settings.serverTooltipMinWidth = -5;
+   app.schema.sidebarExtra.onChange();
+   assert.match(app.api.generateCss(), /min-width: 584px/);
+   assert.match(app.api.generateCss(), /min-width: 160px/);
+});
+
+test("presets apply widths and manual fields select Custom", () => {
    const app = harness();
    app.settings.preset = "wide";
    app.schema.preset.onChange("wide");
-   assert.equal(app.settings.sidebarExtra, 80);
-   assert.equal(app.settings.memberExtra, 64);
-   assert.equal(app.settings.profileExtra, 40);
+   assert.equal(app.settings.sidebarExtra, 40);
    assert.match(app.css.at(-1), /min-width: 344px/);
    assert.match(app.css.at(-1), /min-width: 304px/);
    assert.match(app.css.at(-1), /min-width: 340px/);
@@ -135,9 +147,9 @@ test("reset restores Balanced and re-enables live layout", () => {
    app.schema.reset.onPress();
    assert.equal(app.settings.enabled, true);
    assert.equal(app.settings.preset, "balanced");
-   assert.equal(app.settings.sidebarExtra, 40);
-   assert.equal(app.settings.memberExtra, 32);
-   assert.equal(app.settings.profileExtra, 24);
+   assert.equal(app.settings.sidebarExtra, 120);
+   assert.equal(app.settings.memberExtra, 120);
+   assert.equal(app.settings.profileExtra, 100);
    assert.match(app.css.at(-1), /min-width: 304px/);
 });
 
@@ -152,7 +164,6 @@ test("server-list buttons are wide enough for monospace labels and still fit the
 
 test("sidebar custom width can exceed the old 160 px cap", () => {
    const app = harness();
-   assert.equal(app.schema.sidebarExtra.max, 320);
    app.settings.sidebarExtra = 320;
    app.schema.sidebarExtra.onChange();
    assert.match(app.css.at(-1), /#sidebar-nav\s*\{\s*min-width: 584px;/);
@@ -164,7 +175,7 @@ test("server tooltips leave room for six-digit member counts", () => {
 
    app.settings.serverTooltipMinWidth = 600;
    app.schema.serverTooltipMinWidth.onChange();
-   assert.equal(app.settings.preset, "custom");
+   assert.equal(app.settings.preset, "balanced");
    assert.match(app.css.at(-1), /#layers-tips #mana-tooltip-of\\:\*\s*\{\s*min-width: 600px;/);
 });
 

@@ -6,7 +6,7 @@ MonoFit gives long names and controls more room when you use Cascadia Mono, JetB
 
 It changes layout only. It does not select a font, alter colors, or require native-code, gateway, network, or Discord API permissions.
 
-[Install](#install) · [Download v0.1.5](https://github.com/Shanlayz/monofit-sunbird/releases/tag/v0.1.5) · [Report an issue](https://github.com/Shanlayz/monofit-sunbird/issues) · [Changelog](CHANGELOG.md) · [More Sunbird projects](https://github.com/Shanlayz/sunbird#projects-by-shanlayz)
+[Install](#install) · [Download v0.1.6](https://github.com/Shanlayz/monofit-sunbird/releases/tag/v0.1.6) · [Report an issue](https://github.com/Shanlayz/monofit-sunbird/issues) · [Changelog](CHANGELOG.md) · [More Sunbird projects](https://github.com/Shanlayz/sunbird#projects-by-shanlayz)
 
 > [!TIP]
 > Using the [QuickCSS editor](https://github.com/Shanlayz/sunbird/blob/main/docs/quickcss.md)? Turn off **Enable live layout** and use **Copy layout CSS** to keep the editor in control of your layout.
@@ -18,7 +18,7 @@ It changes layout only. It does not select a font, alter colors, or require nati
 - **Profile cards:** increases the minimum width of `#profile-popout`.
 - **Server-list buttons:** widens buttons such as Read All from 48 px to 64 px, still within the 72 px server rail, so labels fit monospace fonts.
 - **Server tooltips:** sets a minimum width. Some Phoenix builds still clip long counts. [Member Count (Stacked)](https://github.com/Shanlayz/sunbird/releases/tag/member-count-stacked-v1.3.0) puts each count on its own line.
-- **Presets and custom sliders:** choose Compact, Balanced, Wide, or tune each panel independently.
+- **Presets and custom widths:** choose Compact, Balanced, Wide, or tune each panel independently.
 - **Reliable application:** retries while Sunbird's theme hooks initialize, and includes **Apply layout now** to force the current settings and report the result in the console.
 - **Theme-safe operation:** pauses live mode instead of replacing an active `.theme.css` theme, with a Copy layout CSS option for Quick CSS.
 
@@ -32,17 +32,19 @@ MonoFit uses stable selectors identified through Sunbird Phoenix's Elements reco
 
 ## Install
 
+For updates, add `Shanlayz/sunbird-plugins` in **Sunbird → Plugin Catalog → Add Repository** and install MonoFit there. The manual alternative is below.
+
 ### Install from a URL
 
 1. Open **Settings → Sunbird → Plugins → + URL**.
 2. Paste:
 
    ```text
-   https://raw.githubusercontent.com/Shanlayz/monofit-sunbird/refs/tags/v0.1.5/monofit.js
+   https://raw.githubusercontent.com/Shanlayz/monofit-sunbird/refs/tags/v0.1.6/monofit.js
    ```
 
 3. Enable **MonoFit** and open its settings.
-4. Start with **Balanced**, then adjust the individual sliders if needed.
+4. Start with **Balanced**, then edit a numeric width and press Enter to save it.
 
 You can also download `monofit.js` from the release and install it through **+ File**.
 
@@ -54,7 +56,7 @@ You can also download `monofit.js` from the release and install it through **+ F
 | Balanced | 40 px | 32 px | 24 px |
 | Wide | 80 px | 64 px | 40 px |
 
-Moving any slider switches the preset to **Custom**. **Reset to Balanced** restores the default values and re-enables live layout. Channel sidebar extra width can be set from **0–320 px**.
+Editing a panel width activates all three saved **Custom** widths. **Reset to Balanced** reapplies Balanced and re-enables live layout while retaining your custom values. Tooltip width applies independently to every preset.
 
 **Server tooltip minimum width** defaults to **400 px**, which leaves room for six-digit member counts at larger monospace font and zoom sizes. It can be adjusted from **160–600 px** for other layouts. The rule targets Phoenix's wildcard tooltip IDs under `#layers-tips` and does not change member-count data or text.
 
@@ -75,7 +77,7 @@ Live mode pauses automatically so MonoFit cannot replace your theme. To use Mono
 3. Paste the copied rules **at the end** of your existing Quick CSS.
 4. Save the Quick CSS.
 
-After changing MonoFit's preset or sliders, copy and replace its generated rules in Quick CSS again. Existing Quick CSS does not update automatically. The copied CSS contains layout rules only and does not include your theme or existing Quick CSS.
+After changing MonoFit's preset or widths, copy and replace its generated rules in Quick CSS again. Existing Quick CSS does not update automatically. The copied CSS contains layout rules only and does not include your theme or existing Quick CSS.
 
 ## Permissions and privacy
 
